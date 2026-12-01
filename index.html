@@ -389,7 +389,6 @@
     <div class="grid">
       <div class="card" id="start-left">
         <h1>Vocab size</h1>
-        <p class="muted small" id="app-tagline">How many Spanish words do you understand? A 10-minute test, retested monthly.</p>
         <div class="lang-row" id="lang-row"></div>
         <div id="fixture-warn-slot"></div>
         <p class="small muted" id="app-desc">Of the 30,000 most common dictionary words in Spanish, how many do you understand? Two short parts: a quick yes/no pass, then a multiple-choice pass.</p>
@@ -1532,8 +1531,6 @@ function renderStartScreen() {
   renderPersonRow();
 
   var langLabel = languageLabel(STATE.language);
-  var taglineEl = document.getElementById('app-tagline');
-  if (taglineEl) taglineEl.textContent = 'How many ' + langLabel + ' words do you understand? A 10-minute test, retested monthly.';
   var descEl = document.getElementById('app-desc');
   if (descEl) {
     var descEdges = docBandEdges(currentContent().lemmasDoc);
