@@ -391,9 +391,7 @@
         <h1>Vocab size</h1>
         <div class="lang-row" id="lang-row"></div>
         <div id="fixture-warn-slot"></div>
-        <p class="small muted" id="app-desc">Of the 30,000 most common dictionary words in Spanish, how many do you understand? Two short parts: a quick yes/no pass, then a multiple-choice pass.</p>
-        <div class="small muted person-picker-label">Who's taking it?</div>
-        <div class="person-row" id="person-row"></div>
+        <p class="small muted" id="app-desc">Of the 30,000 most common dictionary words in Spanish, how many do you understand? About 10 minutes, 200 questions: 140 quick yes/no words, then 60 multiple-choice. 1 in 4 of the yes/no words are made up, so only say yes when you truly know a word.</p>
         <div class="start-cta">
           <button class="btn btn-start" id="btn-start">Start test</button>
         </div>
@@ -1534,13 +1532,13 @@ function renderStartScreen() {
   var descEl = document.getElementById('app-desc');
   if (descEl) {
     var descEdges = docBandEdges(currentContent().lemmasDoc);
-    descEl.textContent = 'Of the ' + descEdges[6].toLocaleString() + ' most common dictionary words in ' + langLabel + ', how many do you understand? Two short parts: a quick yes/no pass, then a multiple-choice pass.';
+    descEl.textContent = 'Of the ' + descEdges[6].toLocaleString() + ' most common dictionary words in ' + langLabel + ', how many do you understand? About 10 minutes, 200 questions: 140 quick yes/no words, then 60 multiple-choice. 1 in 4 of the yes/no words are made up, so only say yes when you truly know a word.';
   }
 
   var warnSlot = document.getElementById('fixture-warn-slot');
   var startBtn = document.getElementById('btn-start');
   if (!content.loaded && !content.error) {
-    warnSlot.innerHTML = '<div class="fixture-warn">Loading ' + esc(langLabel) + ' word list…</div>';
+    warnSlot.innerHTML = '';  // loads quietly in the background
     startBtn.disabled = true;
   } else if (content.error) {
     warnSlot.innerHTML = '<div class="error-card">Could not load the ' + esc(langLabel) + ' word list or item bank. Check your connection and try again, or pick another language.</div>';
@@ -2623,8 +2621,6 @@ document.getElementById('quit-confirm-backdrop').addEventListener('click', funct
 });
 
 document.getElementById('lang-row').addEventListener('click', onLangRowClick);
-document.getElementById('person-row').addEventListener('click', onPersonRowClick);
-document.getElementById('person-row').addEventListener('keydown', onPersonRowKeydown);
 document.getElementById('hist-chart-slot').addEventListener('click', onTrendChartClick);
 document.getElementById('btn-start').addEventListener('click', startTest);
 document.getElementById('p1-know').addEventListener('click', function () { recordPhase1(true); });
@@ -2688,14 +2684,14 @@ document.addEventListener('keydown', function (e) {
 function boot() {
   STATE.language = loadPickedLanguage();
   STATE.personList = loadPersonList();
-  STATE.person = loadPickedPerson(knownPersons(STATE.history, STATE.personList)); // history is still [] here; re-resolved below
+  STATE.person = DEFAULT_PERSON; // the name picker was removed (2026-12-01) // history is still [] here; re-resolved below
   renderStartScreen(); // paint immediately (pills + "loading" state) before any fetch lands
   return fetchHistory().then(function (h) {
     STATE.history = h;
     // Re-resolve now that history is loaded: a stored person that only
     // exists via a history record's `person` field (not in personList, e.g.
     // added from another device) should be honored once we can see it here.
-    STATE.person = loadPickedPerson(knownPersons(STATE.history, STATE.personList));
+    STATE.person = DEFAULT_PERSON; // the name picker was removed (2026-12-01)
     return loadContentForLanguage(STATE.language);
   }).then(function () {
     renderStartScreen();
